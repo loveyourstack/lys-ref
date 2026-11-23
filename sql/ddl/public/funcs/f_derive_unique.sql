@@ -1,4 +1,4 @@
-DROP FUNCTION IF EXISTS f_derive_unique;
+
 CREATE OR REPLACE FUNCTION f_derive_unique(_schema text, _table text, _tar_col text, _id bigint, VARIADIC _parts text[]) RETURNS text AS
 $BODY$
 DECLARE

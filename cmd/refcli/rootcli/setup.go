@@ -14,7 +14,9 @@ import (
 	"github.com/loveyourstack/connectors/tedb/tedbsvc"
 	appCmd "github.com/loveyourstack/lys-ref/cmd"
 	"github.com/loveyourstack/lys-ref/cmd/refcli/cliapp"
+	"github.com/loveyourstack/lys-ref/internal/connectors/plosapi"
 	"github.com/loveyourstack/lys-ref/internal/myapp"
+	"github.com/loveyourstack/lys-ref/internal/services/plossvc"
 	"github.com/loveyourstack/lys-ref/internal/services/procsvc"
 	"github.com/loveyourstack/lys-ref/internal/stores/system/sysextdatasync"
 	"github.com/loveyourstack/lys/lyspgdb"
@@ -63,6 +65,8 @@ func attachClients(cliApp *cliapp.App) (err error) {
 		return fmt.Errorf("mmapi.NewClient failed: %w", err)
 	}
 
+	cliApp.PlosClient = plosapi.NewClient(cliApp.Logger)
+
 	cliApp.TedbClient = tedbapi.NewClient(cliApp.Db, cliApp.Logger)
 
 	return nil
@@ -83,6 +87,8 @@ func attachServices(cliApp *cliapp.App) (err error) {
 	if err != nil {
 		return fmt.Errorf("mmsvc.NewServiceWithSyncStore failed: %w", err)
 	}
+
+	cliApp.PlosSvc = plossvc.NewService(cliApp.PlosClient, cliApp.Logger)
 
 	cliApp.ProcSvc, err = procsvc.NewService(cliApp.Config.Process, cliApp.Logger)
 	if err != nil {

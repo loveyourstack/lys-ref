@@ -38,6 +38,7 @@ import (
 	"github.com/loveyourstack/lys-ref/internal/stores/geo/geoocean"
 	"github.com/loveyourstack/lys-ref/internal/stores/lysinc/lysincemployee"
 	"github.com/loveyourstack/lys-ref/internal/stores/lysinc/lysinceventsinmonth"
+	"github.com/loveyourstack/lys-ref/internal/stores/plos/plosdoc"
 	"github.com/loveyourstack/lys-ref/internal/stores/process/procflow"
 	"github.com/loveyourstack/lys-ref/internal/stores/process/procpoint"
 	"github.com/loveyourstack/lys-ref/internal/stores/process/procrun"
@@ -207,6 +208,8 @@ func TestStoresSelect(t *testing.T) {
 		{"procrun", smoke(procrun.Store{Db: pool}.Select)},
 		{"procstep", smoke(procstep.Store{Db: pool}.Select)},
 		{"procsteplink", smoke(procsteplink.Store{Db: pool}.Select)},
+
+		{"plosdocument", smoke(plosdoc.Store{Db: pool}.Select)},
 
 		{"pubauthor", smoke(pubauthor.Store{Db: pool}.Select)},
 		{"pubauthorarch", smoke(pubauthorarch.Store{Db: pool}.Select)},

@@ -15,8 +15,10 @@ import (
 	"github.com/loveyourstack/connectors/tedb/tedbapi"
 	"github.com/loveyourstack/connectors/tedb/tedbsvc"
 	"github.com/loveyourstack/lys-ref/internal/connectors/gemapi"
+	"github.com/loveyourstack/lys-ref/internal/connectors/plosapi"
 	"github.com/loveyourstack/lys-ref/internal/myapp"
 	"github.com/loveyourstack/lys-ref/internal/services/launchsvc"
+	"github.com/loveyourstack/lys-ref/internal/services/plossvc"
 	"github.com/loveyourstack/lys-ref/internal/services/procsvc"
 	"github.com/loveyourstack/lys-ref/internal/services/syssvc"
 	"github.com/loveyourstack/lys/lyslog"
@@ -35,6 +37,7 @@ type Application struct {
 	EcbClient     ecbapi.Client
 	GeminiClient  gemapi.Client
 	MaxMindClient mmapi.Client
+	PlosClient    plosapi.Client
 	TedbClient    tedbapi.Client
 
 	// services
@@ -42,6 +45,7 @@ type Application struct {
 	EcbSvc     ecbsvc.Service
 	LaunchSvc  launchsvc.Service
 	MaxMindSvc mmsvc.Service
+	PlosSvc    plossvc.Service
 	ProcSvc    procsvc.Service
 	SysSvc     syssvc.Service
 	TedbSvc    tedbsvc.Service

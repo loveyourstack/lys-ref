@@ -15,6 +15,7 @@ import (
 	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/fakecli"
 	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/gencli"
 	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/maxmindcli"
+	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/ploscli"
 	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/proccli"
 	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/pubcli"
 	"github.com/loveyourstack/lys-ref/cmd/refcli/subcmds/tedbcli"
@@ -48,6 +49,7 @@ func addSubCommands(cliApp *cliapp.App) {
 	rootCmd.AddCommand(fakecli.NewCmd(cliApp))
 	rootCmd.AddCommand(gencli.NewCmd(cliApp))
 	rootCmd.AddCommand(maxmindcli.NewCmd(cliApp))
+	rootCmd.AddCommand(ploscli.NewCmd(cliApp))
 	rootCmd.AddCommand(proccli.NewCmd(cliApp))
 	rootCmd.AddCommand(pubcli.NewCmd(cliApp))
 	rootCmd.AddCommand(tedbcli.NewCmd(cliApp))
