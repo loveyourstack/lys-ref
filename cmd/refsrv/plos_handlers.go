@@ -12,16 +12,16 @@ import (
 func (srvApp *httpServerApplication) plosFtsSearch(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
-	// read q param
+	// read param
 	q := r.URL.Query().Get("q")
 	if q == "" {
 		lys.HandleUserError(lyserr.User{Message: "query param is missing"}, w)
 		return
 	}
 
-	// perform full-text search
+	// perform full-text search in store
 	plosDocStore := plosdoc.Store{Db: srvApp.Db}
-	results, err := plosDocStore.FtsSearch(ctx, q)
+	results, err := plosDocStore.FtsSearch(ctx, q, 10)
 	if err != nil {
 		lys.HandleError(ctx, fmt.Errorf("plosDocStore.FtsSearch failed: %w", err), srvApp.Logger, w)
 		return

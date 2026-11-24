@@ -35,6 +35,7 @@ type Model struct {
 	Id        int64            `db:"id" json:"id,omitzero"`
 	CreatedAt lystype.Datetime `db:"created_at" json:"created_at,omitzero"`
 	//SearchVector pgtype.TSVector  `db:"search_vector" json:"search_vector,omitzero"` -- excluded from output: purely internal field for full-text search
+	UpdatedAt lystype.Datetime `db:"updated_at" json:"updated_at,omitzero"` // assigned by trigger
 	Input
 }
 
@@ -73,15 +74,16 @@ type FtsSearchResult struct {
 	Rank  float64 `db:"rank" json:"rank"`
 }
 
-func (s Store) FtsSearch(ctx context.Context, qryText string) (results []FtsSearchResult, err error) {
+func (s Store) FtsSearch(ctx context.Context, qryText string, limit int) (results []FtsSearchResult, err error) {
 
 	stmt := fmt.Sprintf(`SELECT d.id, d.ext_id, d.title, ts_rank(d.search_vector, q.query) AS rank
 			FROM %s.%s AS d
 			CROSS JOIN websearch_to_tsquery('english', $1) AS q(query)
 			WHERE d.search_vector @@ q.query
-			ORDER BY rank DESC, d.id;`, schemaName, tableName)
+			ORDER BY rank DESC, d.id
+			LIMIT $2;`, schemaName, tableName)
 
-	rows, _ := s.Db.Query(ctx, stmt, qryText)
+	rows, _ := s.Db.Query(ctx, stmt, qryText, limit)
 	results, err = pgx.CollectRows(rows, pgx.RowToStructByNameLax[FtsSearchResult])
 	if err != nil {
 		return nil, fmt.Errorf("pgx.CollectRows failed: %w", err)

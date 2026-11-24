@@ -19,7 +19,8 @@ CREATE TABLE plos.document
   ) STORED,
 
   subjects text[] NOT NULL,
-  title text NOT NULL
+  title text NOT NULL,
+  updated_at tracking_at
 );
 COMMENT ON TABLE plos.document IS 'shortname: plos_d';
 

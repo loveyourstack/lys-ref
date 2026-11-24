@@ -184,6 +184,16 @@ const routes = [
         ]
       },
       {
+        path: 'plos',
+        children: [
+          {
+            path: 'documents',
+            name: 'Documents',
+            component: () => import('@/pages/PlosDocuments.vue'),
+          },
+        ]
+      },
+      {
         path: '/process/flows',
         children: [
           {

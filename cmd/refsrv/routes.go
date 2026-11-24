@@ -140,7 +140,7 @@ func (srvApp *httpServerApplication) getSubRoutes(apiEnv lys.Env) []lys.SubRoute
 		{Url: "/lysinc", RouteAdder: srvApp.lysincRoutes(apiEnv)},
 		{Url: "/maxmind", RouteAdder: srvApp.maxmindRoutes(apiEnv)},
 		{Url: "/pg-monitor", RouteAdder: srvApp.pgMonRoutes(apiEnv)},
-		{Url: "/plos", RouteAdder: srvApp.plosRoutes(apiEnv)},
+		{Url: "/plos", RouteAdder: srvApp.plosRoutes()},
 		{Url: "/process", RouteAdder: srvApp.procRoutes(apiEnv)},
 		{Url: "/publisher", RouteAdder: srvApp.publisherRoutes(apiEnv)},
 		{Url: "/supplier", RouteAdder: srvApp.supplierRoutes(apiEnv)},
@@ -574,7 +574,7 @@ func (srvApp *httpServerApplication) pgMonRoutes(apiEnv lys.Env) lys.RouteAdderF
 	}
 }
 
-func (srvApp *httpServerApplication) plosRoutes(apiEnv lys.Env) lys.RouteAdderFunc {
+func (srvApp *httpServerApplication) plosRoutes() lys.RouteAdderFunc {
 
 	return func(r *mux.Router) *mux.Router {
 

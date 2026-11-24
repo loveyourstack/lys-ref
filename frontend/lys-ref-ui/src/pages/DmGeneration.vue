@@ -6,18 +6,7 @@
           <v-card variant="flat">
             <v-card-text class="pb-0">
               <span class="dt-title">{{ $t('generation.title') }}</span>
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row density="compact">
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
-
-              <div class="dt-subtitle">{{ $t('generation.p1') }}</div>
-
+              <div class="dt-subtitle mt-5">{{ $t('generation.p1') }}</div>
             </v-card-text>
           </v-card>
         </v-col>

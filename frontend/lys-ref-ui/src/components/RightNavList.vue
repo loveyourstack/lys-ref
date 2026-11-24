@@ -7,6 +7,7 @@
       <v-list-item link :title="$t('exchange_rates.nav')" to="/ecb/exchange-rates" prepend-icon="mdi-currency-eur"></v-list-item>
       <v-list-item link :title="$t('vat_rates.nav')" to="/tedb/vat-rate-summary" prepend-icon="mdi-cash"></v-list-item>
       <v-list-item link :title="$t('geo_ip.nav')" to="/maxmind/geo-ip" prepend-icon="mdi-earth"></v-list-item>
+      <v-list-item link :title="$t('plos_documents.nav')" to="/plos/documents" prepend-icon="mdi-file-document-outline"></v-list-item>
     </div>
 
     <v-list-subheader :title="$t('nav_header.charts')" class="mt-2 clickable" @click="showChartsItems = !showChartsItems"></v-list-subheader>

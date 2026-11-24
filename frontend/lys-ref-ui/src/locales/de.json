@@ -25,6 +25,7 @@
         "run": "Ausführen",
         "run_with_dependencies": "Mit Abhängigkeiten ausführen",
         "save": "Speichern",
+        "search": "Suchen",
         "show_archive": "Archiv anzeigen",
         "show_update_history": "Update-Verlauf anzeigen",
         "upload": "Hochladen"
@@ -346,6 +347,16 @@
         "p1": "Die Mitarbeiter einer fiktiven Organisation werden unten angezeigt. Namen und Bilder wurden generiert.",
         "p2": "Die Daten sind hierarchisch: Abgesehen vom CEO an der Spitze hat jeder Mitarbeiter einen Manager. Die Mitarbeiter jedes Managers werden als untergeordnete Knoten im Baum angezeigt.",
         "p3": "Die Baumknoten können durch Klicken auf sie erweitert und reduziert werden. Die Auswahl eines Mitarbeiters über das Kontrollkästchen zeigt dessen Profil auf der rechten Seite."
+    },
+    "plos_documents": {
+        "nav": "PLOS (Volltext)",
+        "title": "PLOS wissenschaftliche Arbeiten",
+        "p1": "Die Datenbank enthält den Volltext von 50 wissenschaftlichen Arbeiten zum Thema LLMs. Sie wurden über die API der Public Library of Science (PLOS) heruntergeladen.",
+        "p2": "Die Arbeiten wurden für {FTS} indexiert, wobei Relevanzgewichte nach Abschnitt in absteigender Reihenfolge zugewiesen wurden: Titel, Schlüsselwörter, Abstract und Haupttext.",
+        "p3": "Dies ermöglicht eine schnelle Suche in großen Dokumenten mit ungenauer Übereinstimmung. Zum Beispiel liefert die Suche nach \"medicine\" unten Arbeiten, die das Wort \"medical\" enthalten.",
+        "fts": "Volltextsuche",
+        "search_results": "Suchergebnisse",
+        "search_results_placeholder": "Die Suchergebnisse werden hier angezeigt."
     },
     "runs": {
         "nav": "Durchläufe",
