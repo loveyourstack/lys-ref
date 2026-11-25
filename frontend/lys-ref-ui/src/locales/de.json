@@ -42,7 +42,7 @@
     "authors": {
         "nav": "Autoren",
         "title": "Autoren",
-        "archived_title": "Archivierte Autoren",
+        "archived_title": "Archiviert",
         "new_item": "Neuer Autor",
         "p1": "Das Bearbeitungsformular hat keine Löschoption; Autoren und ihre Bücher werden stattdessen in einem separaten Speicher archiviert.",
         "p2": "Archivierte Autoren können angezeigt werden, indem Sie im Menü auf der rechten Seite \"Archiv anzeigen\" auswählen.",
@@ -52,7 +52,7 @@
     "books": {
         "nav": "Bücher",
         "title": "Bücher",
-        "archived_title": "Archivierte Bücher",
+        "archived_title": "Archiviert",
         "new_item": "Neues Buch",
         "p1": "Wenn der Autor archiviert ist, werden auch seine aktiven Bücher automatisch archiviert.",
         "p2": "Bücher von aktiven Autoren können jedoch auch separat archiviert werden. Eine Wiederherstellung ist nur möglich, wenn das Buch separat archiviert wurde."
@@ -68,6 +68,7 @@
     },
     "campaign_charts": {
         "nav": "Kampagnencharts",
+        "title": "Kampagnencharts",
         "p1": "Verwendet die Kampagnendaten aus dem Abschnitt 'Entity-Beziehungen', um weitere Diagrammtypen zu demonstrieren.",
         "p2": "Die Farben von Titel- und Beschriftungstexten in der Diagrammbibliothek wurden überschrieben, um den Anwendungsmodus Hell oder Dunkel zu respektieren.",
         "budget_breakdown": "Budgetaufteilung",

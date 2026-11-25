@@ -33,28 +33,12 @@
     @update:options="loadItems"
   >
     <template #top>
-      <l-dt-top :ax="ax" :title="props.title ?? $t('mandatory_values.title')" :headers="headers" :excelDlUrl="excelDlUrl" 
+      <l-dt-top :ax="ax" :title="props.title" :headers="headers" :excelDlUrl="excelDlUrl" 
         v-model:excludedHeaders="excludedHeaders" @resetTable="resetTable()"
         :resetTableLabel="$t('actions.reset_table')" :adjustColumnsLabel="$t('actions.adjust_columns')" :downloadToExcelLabel="$t('actions.download_to_excel')">
         <v-btn color="secondary" @click="editID = 0; showEdit = true">{{ $t('actions.add') }}</v-btn>
         <v-btn color="secondary" :loading="importing" @click="showImport = true">{{ $t('actions.import') }}</v-btn>
       </l-dt-top>
-
-      <v-row density="comfortable">
-        <v-col class="mb-2">
-          <div class="dt-subtitle">{{ $t('mandatory_values.p1') }}</div>
-          <div class="dt-subtitle">
-            {{ $t('mandatory_values.p2') }}
-            <ul class="mt-1 mb-1">
-              <li>{{ $t('mandatory_values.p2_list.item_1') }}</li>
-              <li>{{ $t('mandatory_values.p2_list.item_2') }}</li>
-              <li>{{ $t('mandatory_values.p2_list.item_3') }}</li>
-              <li>{{ $t('mandatory_values.p2_list.item_4') }}</li>
-              <li>{{ $t('mandatory_values.p2_list.item_5') }}</li>
-            </ul>
-          </div>
-        </v-col>
-      </v-row>
 
       <v-row density="compact">
         <v-col>

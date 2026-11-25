@@ -3,13 +3,29 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <pub-author-table />
+          <page-card :title="$t('authors.title')">
+            <template #pageInfo>
+              <div>{{ $t('authors.p1') }}</div>
+              <div>{{ $t('authors.p2') }}</div>
 
-            </v-card-text>
-          </v-card>
+              <i18n-t scope="global" keypath="authors.p3" tag="div">
+                <template #restoreIcon>
+                  <v-icon small color="secondary" icon="mdi-restore"></v-icon>
+                </template>
+              </i18n-t>
+
+              <i18n-t scope="global" keypath="authors.p4" tag="div">
+                <template #showUpdateHistIcon>
+                  <v-icon small color="secondary" icon="mdi-history"></v-icon>
+                </template>
+              </i18n-t>
+            </template>
+
+            <pub-author-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

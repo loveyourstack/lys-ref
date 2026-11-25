@@ -3,13 +3,24 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <dm-vertical-table />
+          <page-card :title="$t('verticals.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('verticals.p1') }}</div>
+
+              <i18n-t scope="global" keypath="verticals.p2" tag="div">
+                <template #viewCampsIcon>
+                  <v-icon color="secondary" icon="mdi-bullhorn-outline"></v-icon>
+                </template>
+              </i18n-t>
+              
+              <div>{{ $t('verticals.p3') }}</div>
+            </template>
+
+            <dm-vertical-table />
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

@@ -3,22 +3,20 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <v-row density="comfortable">
-                <v-col class="mb-2">
-                  <div class="dt-subtitle">{{ $t('campaign_charts.p1') }}</div>
-                  <div class="dt-subtitle">{{ $t('campaign_charts.p2') }}</div>
-                </v-col>
-              </v-row>
+          <page-card :title="$t('campaign_charts.title')">
 
-              <dm-camp-budget-charts />
+            <template #pageInfo>
+              <div>{{ $t('campaign_charts.p1') }}</div>
+              <div>{{ $t('campaign_charts.p2') }}</div>
+            </template>
 
-              <dm-camp-perf-summ-chart />
+            <dm-camp-budget-charts />
 
-            </v-card-text>
-          </v-card>
+            <dm-camp-perf-summ-chart />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

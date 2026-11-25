@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <ecb-exchange-rate-table />
+          <page-card :title="$t('exchange_rates.title')">
+            <template #pageInfo>
+              <div>{{ $t('exchange_rates.p1') }}</div>
+              <div>{{ $t('exchange_rates.p2') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
+            <ecb-exchange-rate-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <dm-camp-perf-table />
+          <page-card :title="$t('campaign_perf.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('campaign_perf.p1') }}</div>
+              <div>{{ $t('campaign_perf.p2') }}</div>
+            </template>
+
+            <dm-camp-perf-table />
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

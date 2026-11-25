@@ -3,13 +3,18 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <ecb-xr-performance-chart />
+          <page-card :title="$t('xr_performance.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('xr_performance.p1') }}</div>
+              <div>{{ $t('xr_performance.p2') }}</div>
+            </template>
+
+            <ecb-xr-performance-chart />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

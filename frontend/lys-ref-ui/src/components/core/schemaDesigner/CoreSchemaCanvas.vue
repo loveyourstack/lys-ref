@@ -29,7 +29,7 @@
     </defs>
   </svg>
 
-  <v-toolbar density="compact" flat class="mb-2">
+  <v-toolbar density="compact" flat class="mt-4 mb-2">
     <v-btn prepend-icon="mdi-plus" @click="addTable">{{ $t('schema_designer.add_table') }}</v-btn>
     <v-btn prepend-icon="mdi-delete-outline" :disabled="!selectedId" @click="deleteSelected">{{ $t('schema_designer.delete_table') }}</v-btn>
     <v-btn prepend-icon="mdi-fit-to-screen-outline" @click="fitView({ padding: 0.2 })">{{ $t('schema_designer.fit') }}</v-btn>

@@ -1,5 +1,5 @@
 <template>
-  <v-form ref="genForm" class="ml-4 mt-2" @submit.prevent="generate">
+  <v-form ref="genForm" class="mt-6" @submit.prevent="generate">
     <div class="d-flex ga-4 align-center">
       <v-text-field label="Product or service" :disabled="showEditForm" v-model="product" clearable
         placeholder="Trip to London, Car insurance" max-width="400"
@@ -14,9 +14,9 @@
   </v-form>
 
   <v-card variant="flat" max-width="650" class="mt-2">
-    <v-card-title>{{ $t('generation.generated_campaign') }}</v-card-title>
-    <v-card-text v-if="showEditForm">
-      <v-form ref="editForm" class="ml-4 mt-2">
+    <v-card-title class="ps-0">{{ $t('generation.generated_campaign') }}</v-card-title>
+    <v-card-text class="ps-0" v-if="showEditForm">
+      <v-form ref="editForm" class="mt-2">
         <v-text-field label="Headline" v-model="headline"
           :rules="[(v: string) => !!v || 'Headline is required']"
         ></v-text-field>
@@ -32,7 +32,7 @@
         <v-btn class="mb-2" @click="clear">Clear</v-btn>
       </div>
     </v-card-text>
-    <v-card-text v-else>
+    <v-card-text class="ps-0" v-else>
       <div class="mt-2 dt-subtitle">{{ $t('generation.generated_campaign_placeholder') }}</div>
     </v-card-text>
   </v-card>

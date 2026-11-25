@@ -1,7 +1,7 @@
 <template>
   <v-row>
     <v-col>
-      <div class="dt-title">
+      <div class="dt-title mt-4">
         <slot name="title">{{ $t('campaign_charts.budget_breakdown') }}</slot>
       </div>
     </v-col>

@@ -3,13 +3,18 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <dm-camp-table />
+          <page-card :title="$t('campaigns.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('campaigns.p1') }}</div>
+              <div>{{ $t('campaigns.p2') }}</div>
+              <div>{{ $t('campaigns.p3') }}</div>
+            </template>
+
+            <dm-camp-table />
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

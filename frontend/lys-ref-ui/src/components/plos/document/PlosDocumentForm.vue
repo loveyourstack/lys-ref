@@ -1,8 +1,8 @@
 <template>
-  <v-form ref="genForm" class="ml-4 mt-4" @submit.prevent="search">
+  <v-form ref="genForm" class="mt-6" @submit.prevent="search">
     <div class="d-flex ga-4 align-center">
       <v-text-field label="Query text" v-model="qryText" clearable
-        placeholder="Trip to London, Car insurance" max-width="400"
+        placeholder="medicine" max-width="400"
         :rules="[(v: string) => !!v || 'Query text is required',
           (v: string) => v.length <= 100 || 'Query text must be 100 characters or less']"
       ></v-text-field>
@@ -11,8 +11,8 @@
   </v-form>
 
   <v-card variant="flat" class="mt-2">
-    <v-card-title>{{ $t('plos_documents.search_results') }}</v-card-title>
-    <v-card-text v-if="results.length > 0">
+    <v-card-title class="ps-0">{{ $t('plos_documents.search_results') }}</v-card-title>
+    <v-card-text class="ps-0" v-if="results.length > 0">
       <v-table>
         <thead>
           <tr>
@@ -28,7 +28,7 @@
         </tbody>
       </v-table>
     </v-card-text>
-    <v-card-text v-else>
+    <v-card-text class="ps-0" v-else>
       <div class="mt-2 dt-subtitle">{{ $t('plos_documents.search_results_placeholder') }}</div>
     </v-card-text>
   </v-card>

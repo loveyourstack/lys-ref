@@ -1,27 +1,28 @@
 <template>
   <v-container fluid>
     <v-responsive>
-      <v-row density="compact" class="mt-2">
+      <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text class="pb-0">
-              <span class="dt-title">{{ $t('generation.title') }}</span>
-              <div class="dt-subtitle mt-5">{{ $t('generation.p1') }}</div>
-            </v-card-text>
-          </v-card>
+
+          <page-card :title="$t('generation.title')">
+            <template #pageInfo>
+              <div>{{ $t('generation.p1') }}</div>
+            </template>
+
+            <dm-gen-form @generated="refreshSavedCamps = String(Date.now())" />
+
+            <v-row class="mt-4">
+              <v-col cols="auto">
+                <div class="text-headline-small">{{ $t('generation.saved_campaigns') }}</div>
+              </v-col>
+            </v-row>
+
+            <dm-gen-saved-camps :refresh="refreshSavedCamps" /> 
+
+          </page-card>
+
         </v-col>
       </v-row>
-
-      <dm-gen-form @generated="refreshSavedCamps = String(Date.now())" />
-
-      <v-row class="ml-4 mt-4">
-        <v-col cols="auto">
-          <div class="text-headline-small">{{ $t('generation.saved_campaigns') }}</div>
-        </v-col>
-      </v-row>
-
-      <dm-gen-saved-camps :refresh="refreshSavedCamps" /> 
-
     </v-responsive>
   </v-container>
 </template>

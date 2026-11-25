@@ -23,25 +23,11 @@
     @update:options="loadItems"
   >
     <template #top>
-      <l-dt-top :ax="ax" :title="props.title ?? $t('verticals.title')" :headers="headers" :excelDlUrl="excelDlUrl" 
+      <l-dt-top class="mb-2" :ax="ax" :title="props.title" :headers="headers" :excelDlUrl="excelDlUrl" 
         v-model:excludedHeaders="excludedHeaders" @resetTable="resetTable()"
         :resetTableLabel="$t('actions.reset_table')" :adjustColumnsLabel="$t('actions.adjust_columns')" :downloadToExcelLabel="$t('actions.download_to_excel')">
         <v-btn color="secondary" @click="editID = 0; showEdit = true">{{ $t('actions.add') }}</v-btn>
       </l-dt-top>
-
-      <v-row density="comfortable">
-        <v-col class="mb-2">
-          <div class="dt-subtitle">{{ $t('verticals.p1') }}</div>
-
-          <i18n-t scope="global" keypath="verticals.p2" tag="div" class="dt-subtitle">
-            <template #viewCampsIcon>
-              <v-icon color="secondary" icon="mdi-bullhorn-outline"></v-icon>
-            </template>
-          </i18n-t>
-          
-          <div class="dt-subtitle">{{ $t('verticals.p3') }}</div>
-        </v-col>
-      </v-row>
     </template>
 
      <template v-slot:[`item.campaign_count`]="{ item }">

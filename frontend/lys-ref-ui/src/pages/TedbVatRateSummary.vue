@@ -3,13 +3,18 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <tedb-vr-summary-table />
+          <page-card :title="$t('vat_rates.title')">
+            <template #pageInfo>
+              <div>{{ $t('vat_rates.p1') }}</div>
+              <div>{{ $t('vat_rates.p2') }}</div>
+              <div>{{ $t('vat_rates.p3') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
+            <tedb-vr-summary-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

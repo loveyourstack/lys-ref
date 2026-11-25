@@ -48,6 +48,11 @@ srv:
 supp:
 	go run ./cmd/suppsrv
 
+# mcp server start
+.PHONY: mcp
+mcp:
+	go run ./cmd/mcpsrv
+
 # db listener start
 .PHONY: lis
 lis:

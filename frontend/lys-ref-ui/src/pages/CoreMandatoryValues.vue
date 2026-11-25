@@ -3,13 +3,26 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <core-mandatory-value-table />
+          <page-card :title="$t('mandatory_values.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('mandatory_values.p1') }}</div>
+              <div>
+                {{ $t('mandatory_values.p2') }}
+                <ul class="mt-1 mb-1">
+                  <li>{{ $t('mandatory_values.p2_list.item_1') }}</li>
+                  <li>{{ $t('mandatory_values.p2_list.item_2') }}</li>
+                  <li>{{ $t('mandatory_values.p2_list.item_3') }}</li>
+                  <li>{{ $t('mandatory_values.p2_list.item_4') }}</li>
+                  <li>{{ $t('mandatory_values.p2_list.item_5') }}</li>
+                </ul>
+              </div>
+            </template>
+
+            <core-mandatory-value-table />
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

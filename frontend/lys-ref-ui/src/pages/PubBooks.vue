@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <pub-book-table />
+          <page-card :title="$t('books.title')">
+            <template #pageInfo>
+              <div>{{ $t('books.p1') }}</div>
+              <div>{{ $t('books.p2') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
+            <pub-book-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

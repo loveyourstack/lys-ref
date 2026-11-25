@@ -3,25 +3,26 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
-              <span class="dt-title">{{ $t('organization.title') }}</span>
 
-              <div class="dt-subtitle mt-6">{{ $t('organization.p1') }}</div>
-              <div class="dt-subtitle">{{ $t('organization.p2') }}</div>
-              <div class="dt-subtitle">{{ $t('organization.p3') }}</div>
+          <page-card :title="$t('organization.title')">
 
-              <v-row class="ga-8 mt-4">
-                <v-col cols="auto">
-                  <lysinc-emp-treeview @selected="(e: Employee | undefined) => selectedEmployee = e" />
-                </v-col>
-                <v-col>
-                  <lysinc-emp-profile :employee="selectedEmployee" />
-                </v-col>
-              </v-row>
+            <template #pageInfo>
+              <div>{{ $t('organization.p1') }}</div>
+              <div>{{ $t('organization.p2') }}</div>
+              <div>{{ $t('organization.p3') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
+            <v-row class="ga-8 mt-4">
+              <v-col cols="auto">
+                <lysinc-emp-treeview @selected="(e: Employee | undefined) => selectedEmployee = e" />
+              </v-col>
+              <v-col>
+                <lysinc-emp-profile :employee="selectedEmployee" />
+              </v-col>
+            </v-row>
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

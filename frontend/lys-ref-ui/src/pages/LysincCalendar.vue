@@ -3,17 +3,18 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
-              <span class="dt-title">{{ $t('calendar.title') }}</span>
 
-              <div class="dt-subtitle mt-6">{{ $t('calendar.p1') }}</div>
-              <div class="dt-subtitle">{{ $t('calendar.p2') }}</div>
+          <page-card :title="$t('calendar.title')">
 
-              <lysinc-hr-calendar class="mt-4" style="min-width: 900px;" />
+            <template #pageInfo>
+              <div>{{ $t('calendar.p1') }}</div>
+              <div>{{ $t('calendar.p2') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
+            <lysinc-hr-calendar class="mt-4" style="min-width: 900px;" />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

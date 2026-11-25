@@ -42,7 +42,7 @@
     "authors": {
         "nav": "Authors",
         "title": "Authors",
-        "archived_title": "Archived authors",
+        "archived_title": "Archived",
         "new_item": "New author",
         "p1": "The Edit form has no delete option; authors and their books are instead archived to separate storage.",
         "p2": "Archived authors can be shown by selecting \"Show archive\" from the menu on the right.",
@@ -52,7 +52,7 @@
     "books": {
         "nav": "Books",
         "title": "Books",
-        "archived_title": "Archived books",
+        "archived_title": "Archived",
         "new_item": "New book",
         "p1": "If the author is archived, his active books will also be automatically archived.",
         "p2": "However, books by active authors can also be archived separately. Restoration is only possible if the book was archived separately."
@@ -68,6 +68,7 @@
     },
     "campaign_charts": {
         "nav": "Campaign charts",
+        "title": "Campaign charts",
         "p1": "Using the campaign data from the 'Entity relationships' section, demonstrates further chart types.",
         "p2": "The title and label text colors in the chart library have been overriden to respect the application-level light or dark mode.",
         "budget_breakdown": "Budget breakdown",

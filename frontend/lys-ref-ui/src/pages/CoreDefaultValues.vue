@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <core-default-value-table />
+          <page-card :title="$t('default_values.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('default_values.p1') }}</div>
+            </template>
+
+            <core-default-value-table />
+
+          </page-card>
+          
         </v-col>
       </v-row>
     </v-responsive>

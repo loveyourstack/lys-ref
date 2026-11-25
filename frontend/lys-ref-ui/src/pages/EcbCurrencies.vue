@@ -3,13 +3,18 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <ecb-currency-table />
+          <page-card :title="$t('currencies.title')">
+            <template #pageInfo>
+              <div>{{ $t('currencies.p1') }}</div>
+              <div>{{ $t('currencies.p2') }}</div>
+              <div>{{ $t('currencies.p3') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
+            <ecb-currency-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

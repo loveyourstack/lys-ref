@@ -88,6 +88,7 @@ declare module 'vue' {
     LysincHrCalendar: typeof import('./src/components/lysinc/LysincHrCalendar.vue')['default']
     MyHome: typeof import('./src/components/MyHome.vue')['default']
     NotificationMenu: typeof import('./src/components/NotificationMenu.vue')['default']
+    PageCard: typeof import('./src/components/PageCard.vue')['default']
     PlosDocumentForm: typeof import('./src/components/plos/document/PlosDocumentForm.vue')['default']
     ProcFlowForm: typeof import('./src/components/process/flow/ProcFlowForm.vue')['default']
     ProcFlowTable: typeof import('./src/components/process/flow/ProcFlowTable.vue')['default']

@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <core-array-type-table />
+          <page-card :title="$t('arrays.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('arrays.p1') }}</div>
+            </template>
+
+            <core-array-type-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

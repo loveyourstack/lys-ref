@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <core-variant-type-table />
+          <page-card :title="$t('variants.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('variants.p1') }}</div>
+            </template>
+
+            <core-variant-type-table />
+
+          </page-card>
+          
         </v-col>
       </v-row>
     </v-responsive>
