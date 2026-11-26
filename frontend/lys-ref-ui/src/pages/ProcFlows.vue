@@ -3,13 +3,17 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <proc-flow-table />
+          <page-card :title="$t('flows.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('flows.p1') }}</div>
+            </template>
+
+            <proc-flow-table />
+
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

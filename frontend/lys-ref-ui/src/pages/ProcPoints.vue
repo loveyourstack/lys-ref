@@ -1,21 +1,34 @@
 <template>
   <v-container fluid>
     <v-responsive>
-
-      <v-row v-if="item" density="compact">
-        <v-col>
-          <proc-point-diag :flow="item.flow" :run_id="props.run_id" :step_name="item.step_name" />
-        </v-col>
-      </v-row>
-
       <v-row>
-        <v-col>
-          <v-btn icon class="mr-4 mb-1 ml-1" @click="router.back">
-            <v-icon icon="mdi-arrow-left"></v-icon>
-          </v-btn>
+        <v-col cols="auto">
+
+          <page-card :title="$t('runs.points.title')">
+
+            <template #pageInfo>
+              <div>{{ $t('runs.points.p1') }}</div>
+              <div>{{ $t('runs.points.p2') }}</div>
+              <div>{{ $t('runs.points.p3') }}</div>
+            </template>
+
+            <v-row v-if="item" density="compact">
+              <v-col>
+                <proc-point-diag :flow="item.flow" :run_id="props.run_id" :step_name="item.step_name" />
+              </v-col>
+            </v-row>
+
+            <v-row>
+              <v-col>
+                <v-btn icon class="mr-4 mb-1 ml-1" @click="router.back">
+                  <v-icon icon="mdi-arrow-left"></v-icon>
+                </v-btn>
+              </v-col>
+            </v-row>
+          </page-card>
+
         </v-col>
       </v-row>
-
     </v-responsive>
   </v-container>
 </template>

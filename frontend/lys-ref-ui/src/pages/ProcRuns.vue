@@ -3,13 +3,16 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <proc-run-table />
+          <page-card :title="$t('runs.title')">
 
-            </v-card-text>
-          </v-card>
+            <template #pageInfo>
+              <div>{{ $t('runs.p1') }}</div>
+            </template>
+
+            <proc-run-table />
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

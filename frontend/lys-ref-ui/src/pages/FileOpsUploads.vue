@@ -1,103 +1,81 @@
 <template>
   <v-container fluid>
     <v-responsive>
-      <v-row density="compact" class="mt-2">
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text class="pb-0">
-              <span class="dt-title">{{ $t('uploads.title') }}</span>
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row density="compact">
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
-
-              <div class="dt-subtitle">{{ $t('uploads.p1') }}</div>
-              <div class="dt-subtitle">{{ $t('uploads.p2') }}</div>
-              <div class="dt-subtitle">{{ $t('uploads.p3') }}</div>
-              <div class="dt-subtitle">{{ $t('uploads.p4') }}</div>
-
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row density="compact">
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text class="pt-0">
-
-              <v-container>
-                <v-row>
-                  <v-col>
-                    <v-list width="500px" v-model:selected="selectedConstraintValue" :items="constraintItems" select-strategy="single-independent" mandatory
-                      @update:selected="files = []; uploadResults = []" :disabled="uploading">
-                    </v-list>
-                  </v-col>
-                  <v-col>
-                    <v-form>
-                      <v-file-upload v-model="files" clearable density="compact" width="500px" inset-file-list
-                        :filter-by-type="selectedConstraint?.mime_type" :title="$t('uploads.control_title')" :loading="uploading" :disabled="uploading"></v-file-upload>
-                      <v-btn :disabled="!auth.isWriter() || !files.length || uploading" size="large" color="primary" @click="uploadFiles"
-                        :loading="uploading">
-                        <v-icon class="mr-1">mdi-upload</v-icon>{{ $t('actions.upload') }}
-                      </v-btn>
-                    </v-form>
-                  </v-col>
-                </v-row>
-              </v-container>
-
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row density="compact">
-        <v-col cols="auto">
-          <v-card variant="flat" class="mt-2">
-            <v-card-title>{{ $t('uploads.results') }}</v-card-title>
-            <v-card-text>
-              <span v-if="!uploadResults.length" class="dt-subtitle">{{ $t('uploads.results_placeholder') }}</span>
-
-              <v-table v-else class="response-table">
-                <thead>
-                  <tr>
-                    <th>Original filename</th>
-                    <th>MIME type</th>
-                    <th>Size (bytes)</th>
-                    <th>Stored name</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(res, idx) in uploadResults" :key="idx">
-                    <td>{{ res.original_name }}</td>
-                    <td>{{ res.mime_type }}</td>
-                    <td>{{ res.size_bytes }}</td>
-                    <td>{{ res.stored_name }}</td>
-                  </tr>
-                </tbody>
-              </v-table>
-
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat" class="mt-2">
-            <v-card-title>{{ $t('uploads.test_files') }}</v-card-title>
-            <v-card-text>
-              <v-btn size="large" color="secondary" @click="downloadTestFiles"><v-icon class="mr-1">mdi-download</v-icon>{{ $t('uploads.test_files_download') }}</v-btn>
-            </v-card-text>
-          </v-card>
+          <page-card :title="$t('uploads.title')">
+
+            <template #pageInfo>
+              <div>{{ $t('uploads.p1') }}</div>
+              <div>{{ $t('uploads.p2') }}</div>
+              <div>{{ $t('uploads.p3') }}</div>
+              <div>{{ $t('uploads.p4') }}</div>
+            </template>
+
+            <v-row>
+              <v-col>
+                <v-list width="500px" v-model:selected="selectedConstraintValue" :items="constraintItems" select-strategy="single-independent" mandatory
+                  @update:selected="files = []; uploadResults = []" :disabled="uploading">
+                </v-list>
+              </v-col>
+              <v-col>
+                <v-form>
+                  <v-file-upload v-model="files" clearable density="compact" width="500px" inset-file-list
+                    :filter-by-type="selectedConstraint?.mime_type" :title="$t('uploads.control_title')" :loading="uploading" :disabled="uploading"></v-file-upload>
+                  <v-btn :disabled="!auth.isWriter() || !files.length || uploading" size="large" color="primary" @click="uploadFiles"
+                    :loading="uploading">
+                    <v-icon class="mr-1">mdi-upload</v-icon>{{ $t('actions.upload') }}
+                  </v-btn>
+                </v-form>
+              </v-col>
+            </v-row>
+
+            <v-row density="compact">
+              <v-col cols="auto">
+                <v-card variant="flat" class="mt-2">
+                  <v-card-title>{{ $t('uploads.results') }}</v-card-title>
+                  <v-card-text>
+                    <span v-if="!uploadResults.length" class="dt-subtitle">{{ $t('uploads.results_placeholder') }}</span>
+
+                    <v-table v-else class="response-table">
+                      <thead>
+                        <tr>
+                          <th>Original filename</th>
+                          <th>MIME type</th>
+                          <th>Size (bytes)</th>
+                          <th>Stored name</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(res, idx) in uploadResults" :key="idx">
+                          <td>{{ res.original_name }}</td>
+                          <td>{{ res.mime_type }}</td>
+                          <td>{{ res.size_bytes }}</td>
+                          <td>{{ res.stored_name }}</td>
+                        </tr>
+                      </tbody>
+                    </v-table>
+
+                  </v-card-text>
+                </v-card>
+              </v-col>
+            </v-row>
+
+            <v-row>
+              <v-col cols="auto">
+                <v-card variant="flat" class="mt-2">
+                  <v-card-title>{{ $t('uploads.test_files') }}</v-card-title>
+                  <v-card-text>
+                    <v-btn size="large" color="secondary" @click="downloadTestFiles"><v-icon class="mr-1">mdi-download</v-icon>{{ $t('uploads.test_files_download') }}</v-btn>
+                  </v-card-text>
+                </v-card>
+              </v-col>
+            </v-row>
+
+          </page-card>
+
         </v-col>
       </v-row>
-
     </v-responsive>
   </v-container>
 </template>

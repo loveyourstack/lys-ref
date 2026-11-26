@@ -13,7 +13,7 @@
 
   <v-row density="compact">
     <v-col class="d-flex align-center">
-      <v-breadcrumbs :items="[
+      <v-breadcrumbs class="dt-subtitle ps-0" :items="[
           { title: $t('runs.title'), disabled: false },
           { title: props.flow, disabled: false },
           { title: props.step_name, disabled: false }
@@ -29,17 +29,9 @@
     </v-col>
   </v-row>
 
-  <v-row density="comfortable">
-    <v-col class="mb-6">
-      <div class="dt-subtitle">{{ $t('runs.points.p1') }}</div>
-      <div class="dt-subtitle">{{ $t('runs.points.p2') }}</div>
-      <div class="dt-subtitle">{{ $t('runs.points.p3') }}</div>
-    </v-col>
-  </v-row>
-
   <v-row class="ma-2 ga-16">
     <v-col v-for="mCol in m" class="d-flex flex-column justify-space-evenly ga-6">
-      <v-card density="compact" v-for="item in mCol" :variant="current.dark ? 'outlined' : undefined">
+      <v-card class="step-card" density="compact" v-for="item in mCol">
 
         <v-card-title class="step-card-title">
           {{ item.step_name }}

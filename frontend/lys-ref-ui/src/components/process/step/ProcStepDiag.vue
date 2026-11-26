@@ -17,7 +17,7 @@
 
   <v-row density="compact">
     <v-col class="d-flex align-center">
-      <v-breadcrumbs density="compact" :items="[
+      <v-breadcrumbs class="dt-subtitle ps-0" density="compact" :items="[
           { title: $t('flows.title'), disabled: false },
           { title: props.flow_name, disabled: false },
           { title: $t('flows.steps.title'), disabled: false }
@@ -27,19 +27,6 @@
       <v-spacer />
 
       <v-btn color="secondary" @click="editID = 0; showEdit = true">{{ $t('flows.steps.add_item') }}</v-btn>
-    </v-col>
-  </v-row>
-
-  <v-row density="comfortable">
-    <v-col class="mb-6">
-      <div class="dt-subtitle">{{ $t('flows.steps.p1') }}</div>
-      <div class="dt-subtitle">{{ $t('flows.steps.p2') }}</div>
-      <div class="dt-subtitle">{{ $t('flows.steps.p3') }}
-        <ul class="mt-1 mb-1">
-          <li>{{ $t('flows.steps.p3_list.item_1') }}</li>
-          <li>{{ $t('flows.steps.p3_list.item_2') }}</li>
-        </ul>
-      </div>
     </v-col>
   </v-row>
 
@@ -59,7 +46,7 @@
   <v-row class="mt-6 mr-4 ma-2 ga-16">
     <v-col v-for="mCol in m" class="d-flex flex-column justify-space-evenly ga-6">
 
-      <v-card density="compact" v-for="(item, idx) in mCol" :variant="current.dark ? 'outlined' : undefined">
+      <v-card class="step-card" density="compact" v-for="(item, idx) in mCol">
         <v-card-title class="step-card-title">
           {{ item.name }}
         </v-card-title>
@@ -110,7 +97,6 @@
 <script lang="ts" setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { useTheme } from 'vuetify'
 import { callDelete, fetchOnce, useJsonLs } from 'lys-vue'
 import ax from '@/api'
 import auth from '@/auth'
@@ -122,7 +108,6 @@ const props = defineProps<{
   flow_name: string
 }>()
 
-const { current } = useTheme()
 const router = useRouter()
 
 const baseUrl = '/a/process/steps'

@@ -24,3 +24,22 @@ const props = defineProps<{
 }>()
 
 </script>
+
+<style scoped>
+.page-info {
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  margin-bottom: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 2rem;
+  margin-bottom: 0.4rem;
+  margin-top: 0.7rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+</style>

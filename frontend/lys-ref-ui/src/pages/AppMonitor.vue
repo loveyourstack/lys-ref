@@ -1,99 +1,88 @@
 <template>
   <v-container fluid>
     <v-responsive>
-
-      <v-row density="compact" class="mt-2">
+      <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text class="pb-0">
-              <span class="dt-title">Application monitor</span>
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
 
-      <v-row class="mt-2">
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
+          <page-card title="Application monitor">
 
-              <v-tabs v-model="selectedGroup" density="comfortable" class="mb-2"
-                @update:model-value="onGroupChange">
-                <v-tab value="httpServer">HTTP server</v-tab>
-                <v-tab value="rpcServer">RPC server</v-tab>
-                <v-tab value="externalApis">External APIs</v-tab>
-              </v-tabs>
+            <v-tabs v-model="selectedGroup" density="comfortable" class="mt-2 mb-2"
+              @update:model-value="onGroupChange">
+              <v-tab value="httpServer">HTTP server</v-tab>
+              <v-tab value="rpcServer">RPC server</v-tab>
+              <v-tab value="externalApis">External APIs</v-tab>
+            </v-tabs>
 
-              <!-- using key to force re-render of tabs when group changes -->
-              <v-tabs :key="selectedGroup" v-model="selectedTab" density="comfortable" class="mb-4">
-                <v-tab
-                  v-for="tab in tabsByGroup[selectedGroup]"
-                  :key="tab.value"
-                  :value="tab.value"
-                >
-                  {{ tab.label }}
-                </v-tab>
-              </v-tabs>
+            <!-- using key to force re-render of tabs when group changes -->
+            <v-tabs :key="selectedGroup" v-model="selectedTab" density="comfortable" class="mb-4">
+              <v-tab
+                v-for="tab in tabsByGroup[selectedGroup]"
+                :key="tab.value"
+                :value="tab.value"
+              >
+                {{ tab.label }}
+              </v-tab>
+            </v-tabs>
 
-              <v-window v-model="selectedTab">
+            <v-window v-model="selectedTab">
 
-                <!-- HTTP server -->
+              <!-- HTTP server -->
 
-                <v-window-item value="httpSessions">
-                  <app-mon-http-session-table />
-                </v-window-item>
+              <v-window-item value="httpSessions">
+                <app-mon-http-session-table />
+              </v-window-item>
 
-                <v-window-item value="httpReqLog">
-                  <app-mon-http-req-log-table />
-                </v-window-item>
+              <v-window-item value="httpReqLog">
+                <app-mon-http-req-log-table />
+              </v-window-item>
 
-                <v-window-item value="httpLoginAttempts">
-                  <app-mon-http-login-attempt-table />
-                </v-window-item>
+              <v-window-item value="httpLoginAttempts">
+                <app-mon-http-login-attempt-table />
+              </v-window-item>
 
-                <v-window-item value="httpHubStatus">
-                  <app-mon-http-hub-status />
-                </v-window-item>
+              <v-window-item value="httpHubStatus">
+                <app-mon-http-hub-status />
+              </v-window-item>
 
-                <!-- RPC server -->
+              <!-- RPC server -->
 
-                <v-window-item value="rpcSessions">
-                  <app-mon-rpc-session-table />
-                </v-window-item>
+              <v-window-item value="rpcSessions">
+                <app-mon-rpc-session-table />
+              </v-window-item>
 
-                <v-window-item value="rpcReqLog">
-                  <app-mon-rpc-req-log-table />
-                </v-window-item>
+              <v-window-item value="rpcReqLog">
+                <app-mon-rpc-req-log-table />
+              </v-window-item>
 
-                <v-window-item value="rpcLoginAttempts">
-                  <app-mon-rpc-login-attempt-table />
-                </v-window-item>
+              <v-window-item value="rpcLoginAttempts">
+                <app-mon-rpc-login-attempt-table />
+              </v-window-item>
 
-                <!-- External APIs -->
+              <!-- External APIs -->
 
-                <v-window-item value="awsCalls">
-                  <app-mon-aws-call-table />
-                </v-window-item>
+              <v-window-item value="awsCalls">
+                <app-mon-aws-call-table />
+              </v-window-item>
 
-                <v-window-item value="ecbCalls">
-                  <app-mon-ecb-call-table />
-                </v-window-item>
+              <v-window-item value="ecbCalls">
+                <app-mon-ecb-call-table />
+              </v-window-item>
 
-                <v-window-item value="gemCalls">
-                  <app-mon-gem-call-table />
-                </v-window-item>
+              <v-window-item value="gemCalls">
+                <app-mon-gem-call-table />
+              </v-window-item>
 
-                <v-window-item value="mmCalls">
-                  <app-mon-mm-call-table />
-                </v-window-item>
+              <v-window-item value="mmCalls">
+                <app-mon-mm-call-table />
+              </v-window-item>
 
-                <v-window-item value="tedbCalls">
-                  <app-mon-tedb-call-table />
-                </v-window-item>
+              <v-window-item value="tedbCalls">
+                <app-mon-tedb-call-table />
+              </v-window-item>
 
-              </v-window>
-            </v-card-text>
-          </v-card>
+            </v-window>
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>

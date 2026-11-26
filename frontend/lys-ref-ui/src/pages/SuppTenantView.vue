@@ -3,42 +3,39 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <v-row density="comfortable">
-                <v-col class="mb-6">
-                  <div class="dt-subtitle">{{ $t('tenant_view.p1') }}</div>
-                  <div class="dt-subtitle">{{ $t('tenant_view.p2') }}</div>
-                  <div class="dt-subtitle">{{ $t('tenant_view.p3') }}</div>
-                </v-col>
-              </v-row>
+          <page-card :title="$t('tenant_view.title')">
 
-              <div v-if="suppStore.selectedEmpEmail" id="logged-in-email"><v-icon>mdi-account</v-icon> {{ suppStore.selectedEmpEmail }}</div>
+            <template #pageInfo>
+              <div>{{ $t('tenant_view.p1') }}</div>
+              <div>{{ $t('tenant_view.p2') }}</div>
+              <div>{{ $t('tenant_view.p3') }}</div>
+            </template>
 
-              <supp-employee-table v-if="suppStore.selectedEmpEmail" :internal="false" />
-              <div v-else>
-                <div class="dt-title">{{ $t('supplier_employees') }}</div>
-                <div class="dt-subtitle">{{ $t('tenant_view.please_login') }}</div>
-              </div>
+            <div v-if="suppStore.selectedEmpEmail" id="logged-in-email" class="mt-4"><v-icon>mdi-account</v-icon> {{ suppStore.selectedEmpEmail }}</div>
 
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-      <v-row>
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
+            <v-row class="mt-4">
+              <v-col>
+                <supp-employee-table v-if="suppStore.selectedEmpEmail" :internal="false" />
+                <div v-else>
+                  <div class="dt-title">{{ $t('supplier_employees.title') }}</div>
+                  <div class="dt-subtitle">{{ $t('tenant_view.please_login') }}</div>
+                </div>
+              </v-col>
+            </v-row>
 
-              <supp-product-table v-if="suppStore.selectedEmpEmail" :internal="false" />
-              <div v-else>
-                <div class="dt-title">{{ $t('supplier_products') }}</div>
-                <div class="dt-subtitle">{{ $t('tenant_view.please_login') }}</div>
-              </div>
+            <v-row class="mt-4">
+              <v-col>
+                <supp-product-table v-if="suppStore.selectedEmpEmail" :internal="false" />
+                <div v-else>
+                  <div class="dt-title">{{ $t('supplier_products.title') }}</div>
+                  <div class="dt-subtitle">{{ $t('tenant_view.please_login') }}</div>
+                </div>
+              </v-col>
+            </v-row>
 
-            </v-card-text>
-          </v-card>
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>
@@ -56,6 +53,6 @@ const suppStore = useSupplierStore()
 #logged-in-email {
   font-size: 1.25rem;
   color: rgb(var(--v-theme-primary));
-  margin-bottom: 2rem;
+  margin-top: 1.5rem;
 }
 </style>

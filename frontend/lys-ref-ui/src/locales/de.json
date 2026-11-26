@@ -127,7 +127,7 @@
         "view_steps": "Schritte anzeigen",
         "view_runs": "Durchläufe anzeigen",
         "steps": {
-            "title": "Schritte",
+            "title": "Ablaufschritte",
             "add_item": "Schritt hinzufügen",
             "new_item": "Neuer Schritt",
             "p1": "Jede Karte unten ist ein Schritt im Prozess mit einem zugehörigen Fake-Backend-Befehl. Auf großen Bildschirmen: Schritte auf der rechten Seite hängen von den Schritten auf der linken Seite ab.",
@@ -246,6 +246,7 @@
     },
     "internal_view": {
         "nav": "Interne Ansicht",
+        "title": "Saas - Interne Ansicht",
         "p1": "Dieses Beispiel basiert auf der klassischen Northwind-Datenbank.",
         "p2": "Wir sind ein Lebensmittelhändler und haben Lieferanten. Die Mitarbeiter der Lieferanten können sich anmelden, um ihre Produkte zu verwalten.",
         "p3": "Diese Seite zeigt die Mitarbeiter der Lieferanten und Produkte, wie wir sie in unserer internen Anwendung sehen würden.",
@@ -364,6 +365,7 @@
         "title": "Durchläufe",
         "p1": "Jeder Durchlauf ist eine Ausführung eines Ablaufschritts und seiner Abhängigkeiten. Klicken Sie auf 'Schritte anzeigen', um das Ergebnis jedes Prozessschritts zu sehen.",
         "points": {
+            "title": "Durchlaufschritte",
             "p1": "Jede Karte unten zeigt das Ergebnis der Ausführung eines Prozessschritts.",
             "p2": "Die Karten werden automatisch alle 2 Sekunden aktualisiert, solange mindestens ein Prozess noch läuft.",
             "p3": "Jeder gefälschte laufende Prozess hat eine 5%ige Chance pro Sekunde, fehlschlagen."
@@ -404,6 +406,7 @@
     },
     "tenant_view": {
         "nav": "Mandantenansicht",
+        "title": "Saas - Mandantenansicht",
         "p1": "Diese Seite zeigt die Mitarbeiter der Lieferanten und Produkte, wie sie der angemeldete Lieferantenmitarbeiter sehen würde.",
         "p2": "Lieferanten haben eine separate Backend-API (und normalerweise eine separate UI), sodass Endpunkte und Bereitstellungen von der internen Anwendung getrennt sind.",
         "p3": "Mandantenisolierung (d.h. jeder Lieferant kann nur seine eigenen Daten sehen) wird durch Datenbankzeilen-Sicherheitsrichtlinien durchgesetzt.",

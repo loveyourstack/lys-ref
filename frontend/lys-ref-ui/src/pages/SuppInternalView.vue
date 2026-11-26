@@ -3,33 +3,30 @@
     <v-responsive>
       <v-row>
         <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
 
-              <v-row density="comfortable">
-                <v-col class="mb-6">
-                  <div class="dt-subtitle">{{ $t('internal_view.p1') }}</div>
-                  <div class="dt-subtitle">{{ $t('internal_view.p2') }}</div>
-                  <div class="dt-subtitle">{{ $t('internal_view.p3') }}</div>
-                  <div class="dt-subtitle">{{ $t('internal_view.p4') }}</div>
-                </v-col>
-              </v-row>
+          <page-card :title="$t('internal_view.title')">
 
-              <supp-employee-table :internal="true" />
+            <template #pageInfo>
+              <div>{{ $t('internal_view.p1') }}</div>
+              <div>{{ $t('internal_view.p2') }}</div>
+              <div>{{ $t('internal_view.p3') }}</div>
+              <div>{{ $t('internal_view.p4') }}</div>
+            </template>
 
-            </v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-      <v-row>
-        <v-col cols="auto">
-          <v-card variant="flat">
-            <v-card-text>
+            <v-row class="mt-4">
+              <v-col>
+                <supp-employee-table :internal="true" />
+              </v-col>
+            </v-row>
 
-              <supp-product-table :internal="true" />
+            <v-row class="mt-4">
+              <v-col>
+                <supp-product-table :internal="true" />
+              </v-col>
+            </v-row>
 
-            </v-card-text>
-          </v-card>
+          </page-card>
+
         </v-col>
       </v-row>
     </v-responsive>
