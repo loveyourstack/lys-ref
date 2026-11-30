@@ -82,6 +82,33 @@ tests: testdb
 	# -p 1: packages share one test database, and some tests empty tables that others read
 	go test -race -p 1 ./...
 
+# check for known vulnerabilities
+.PHONY: vulncheck
+vulncheck:
+	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+# check for potential nil pointer panics
+.PHONY: nilcheck
+nilcheck:
+	go run go.uber.org/nilaway/cmd/nilaway@latest -exclude-test-files ./...
+
+# check for unhandled errors
+.PHONY: errcheck
+errcheck:
+	go run github.com/kisielk/errcheck@latest ./...
+
+# check for unused functions
+.PHONY: unused
+unused:
+	go run golang.org/x/tools/cmd/deadcode@latest -test ./...
+
+# see what go fix would do
+  # to run fixes: go fix ./...
+  # to exclude certain fixes, e.g. embedlit: go fix -diff -embedlit=false ./...
+.PHONY: fixdiff
+fixdiff:
+	go fix -diff ./...
+
 ###########################################################
 
 # build CLI
