@@ -1,7 +1,7 @@
 <template>
   <v-container fluid>
     <v-responsive>
-      <v-row>
+      <v-row class="d-flex justify-center">
         <v-col> <!-- use full width -->
 
           <page-card :title="$t('schema_designer.title')">

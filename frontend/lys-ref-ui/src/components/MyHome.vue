@@ -1,5 +1,5 @@
 <template>
-  <v-container class="fill-height d-flex flex-column justify-center" max-width="1200">
+  <v-container class="fill-height d-flex flex-column justify-center bg-surface" max-width="1200">
     <v-img class="mb-4" height="150" src="@/assets/logo.png" />
 
     <div class="mb-8 text-center">

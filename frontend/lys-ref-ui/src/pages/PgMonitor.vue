@@ -1,7 +1,7 @@
 <template>
   <v-container fluid>
     <v-responsive>
-      <v-row>
+      <v-row class="d-flex justify-center">
         <v-col cols="auto">
 
           <page-card title="Database monitor">

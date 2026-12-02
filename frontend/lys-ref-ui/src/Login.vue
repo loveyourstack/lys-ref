@@ -1,6 +1,6 @@
 <template>
   <v-app class="rounded rounded-md">
-    <v-main class="d-flex" style="min-height: 300px;">
+    <v-main class="d-flex logo-background" style="min-height: 300px;">
       <v-container class="fill-height">
         <v-responsive class="align-center text-center fill-height">
           <v-row>

@@ -60,6 +60,37 @@
   background-color: rgba(var(--v-theme-primary), 0.08) !important;
 }
 
+.logo-background {
+  position: relative;
+  isolation: isolate;
+}
+
+.logo-background::before,
+.logo-background::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(50%, 50vh);
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('../logo.png');
+  background-size: 200% auto;
+  background-repeat: no-repeat;
+  opacity: var(--logo-background-opacity, 0.08);
+  transform: scaleX(-1);
+}
+
+.logo-background::before {
+  left: var(--v-layout-left, 0px);
+  background-position: left center;
+}
+
+.logo-background::after {
+  right: var(--v-layout-right, 0px);
+  background-position: right center;
+}
+
 .nav-list .v-list-item, .nav-list .v-list-subheader {
   color: rgb(var(--v-theme-on-surface));
 }
@@ -219,4 +250,5 @@
   --shell-bar-right-alpha: 0.14;
   --table-head-alpha: 0.14;
   --v-theme-on-surface: rgb(200, 200, 200);
+  --logo-background-opacity: 0.16;
 }

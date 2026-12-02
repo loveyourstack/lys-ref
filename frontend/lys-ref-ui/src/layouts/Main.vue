@@ -71,7 +71,7 @@
       <right-nav-list />
     </v-navigation-drawer>
 
-    <v-main class="d-flex">
+    <v-main class="d-flex logo-background">
       <api-error />
       <router-view />
     </v-main>
